@@ -1,0 +1,45 @@
+local Prefix = ""
+local CFlags = "-O2 -Wall -Wextra"
+local LDFlags = "-O2"
+
+local CCompiler = Prefix .. "cc"
+local Linker = Prefix .. "cc"
+
+local Output = "Robloxium"
+
+local CFiles = {
+	"Source/Main.c",
+}
+
+local function Fail(Message)
+	io.stderr:write(Message .. "\n")
+	os.exit(1)
+end
+
+local function Run(Command, ...)
+	Command = string.format(Command, ...)
+	local Success = os.execute(Command)
+
+	if Success ~= true and Success ~= 0 then
+		os.exit(1)
+	end
+end
+
+local ObjectFiles = {}
+
+Run("rm -rf Build")
+Run("mkdir -p Build")
+
+for _, CFile in ipairs(CFiles) do
+	local ObjectFile = "Build/" .. CFile .. ".o"
+	local Folder = CFile:match("(.+)/[^/]+$")
+
+	Run("mkdir -p Build/%s", Folder)
+	Run("%s %s -c %s -o %s", CCompiler, CFlags, CFile, ObjectFile)
+
+	table.insert(ObjectFiles, ObjectFile)
+end
+
+ObjectFiles = table.concat(ObjectFiles, " ")
+
+Run("%s %s %s -o %s", Linker, ObjectFiles, LDFlags, Output)
