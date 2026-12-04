@@ -1,5 +1,5 @@
 local Prefix = ""
-local CFlags = "-O0 -Wall -Wextra -IInclude -ISource -ISource/Renderer -ISource/Logging"
+local CFlags = "-O0 -Wall -Wextra -IInclude -ISource -ISource/Renderer -ISource/Logging -ISource/Parser"
 local LDFlags = "-O0 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
@@ -11,6 +11,7 @@ local CFiles = {
 	"Source/Main.c",
 	"Source/Renderer/LowLevelRenderer.c",
 	"Source/Logging/Logger.c",
+	"Source/Parser/XmlParser.c",
 }
 
 local function Fail(Message)
