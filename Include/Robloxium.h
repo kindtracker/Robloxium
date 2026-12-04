@@ -1,4 +1,5 @@
 #pragma once
+#include "Logging/Logger.h"
 
 extern int Result;
 

@@ -6,21 +6,23 @@
 #include "Robloxium.h"
 
 int LlrCreateWindow(SDL_Window **Window, SDL_Renderer **Renderer) {
+  LogTrace("Creating window");
+
   *Window = SDL_CreateWindow("Robloxium", 0, 0, 800, 600,
                              SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
+  LogTrace("Creating renderer");
+
   *Renderer = SDL_CreateRenderer(
       *Window, -1, SDL_RENDERER_PRESENTVSYNC | SDL_RENDERER_SOFTWARE);
-
-  printf("Meow\n");
-
-  return 0;
 
   return RobloxiumOk;
 }
 
 int LlrRunMainLoop(SDL_Window **Window, SDL_Renderer **Renderer) {
   (void)Window;
+
+  LogTrace("Entering main loop");
 
   bool Running = true;
   SDL_Event Event;
@@ -41,6 +43,8 @@ int LlrRunMainLoop(SDL_Window **Window, SDL_Renderer **Renderer) {
 }
 
 int LlrCloseWindow(SDL_Window **Window) {
+  LogTrace("Closing window");
+
   SDL_DestroyWindow(*Window);
   SDL_Quit();
 
