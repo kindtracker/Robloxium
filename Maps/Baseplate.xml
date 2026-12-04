@@ -1,0 +1,24 @@
+<Workspace>
+  <Properties>
+  </Properties>
+
+  <Part>
+    <Properties>
+      <Vector3 name="Position">
+        <X>0</X>
+        <Y>-8</Y>
+        <Z>0</Z>
+      </Vector3>
+
+      <Vector3 name="Size">
+        <X>512</X>
+        <Y>16</Y>
+        <Z>512</Z>
+      </Vector3>
+
+      <string name="Name">Baseplate</string>
+      <bool name="Anchored">true</bool>
+      <bool name="CanCollide">true</bool>
+    </Properties>
+  </Part>
+</Workspace>

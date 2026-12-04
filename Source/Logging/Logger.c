@@ -30,7 +30,6 @@ int Log(int Level, const char *FileName, int Line, const char *Format, ...) {
   va_start(Args, Format);
   vprintf(Format, Args);
   va_end(Args);
-
   putchar('\n');
 
   fflush(stdout);
