@@ -1,6 +1,6 @@
 local Prefix = ""
-local CFlags = "-O2 -Wall -Wextra"
-local LDFlags = "-O2 -lSDL2"
+local CFlags = "-O0 -Wall -Wextra -IInclude -ISource -ISource/Renderer"
+local LDFlags = "-O0 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
 local Linker = Prefix .. "cc"
@@ -9,6 +9,7 @@ local Output = "Robloxium"
 
 local CFiles = {
 	"Source/Main.c",
+	"Source/Renderer/LowLevelRenderer.c",
 }
 
 local function Fail(Message)
@@ -18,6 +19,8 @@ end
 
 local function Run(Command, ...)
 	Command = string.format(Command, ...)
+	print(Command)
+
 	local Success = os.execute(Command)
 
 	if Success ~= true and Success ~= 0 then
