@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags = "-O2 -Wall -Wextra"
-local LDFlags = "-O2"
+local LDFlags = "-O2 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
 local Linker = Prefix .. "cc"
