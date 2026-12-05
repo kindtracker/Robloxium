@@ -1,4 +1,6 @@
 Robloxium
 Build
+Vendors/*
+Vendors/Glad
 
 *.o
