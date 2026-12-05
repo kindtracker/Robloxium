@@ -12,7 +12,7 @@ static SDL_Window *Window;
 static SDL_GLContext GlContext;
 
 int EngineRun(const char *ProjectPath) {
-  const char *ProjectText = Fopen(ProjectPath);
+  char *ProjectText = Fopen(ProjectPath);
 
   InstanceType *RobloxiumInstance = EngineProjectParse(ProjectText);
   free(ProjectText);

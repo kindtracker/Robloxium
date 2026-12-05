@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers"
+	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -Wno-discarded-qualifiers -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers"
 local LDFlags = "-O0 -g -lSDL2 -fsanitize=undefined,address"
 
 local CCompiler = Prefix .. "cc"
