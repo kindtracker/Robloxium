@@ -177,10 +177,6 @@ static char *XmlDuplicate(const char *Text) {
   size_t Length = strlen(Text);
   char *Copy = Malloc(Length + 1);
 
-  if (!Copy) {
-    return NULL;
-  }
-
   memcpy(Copy, Text, Length + 1);
   return Copy;
 }

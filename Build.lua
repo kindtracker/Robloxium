@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -Wall -Wextra -IInclude -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine"
+	"-O0 -Wall -Wextra -IInclude -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser"
 local LDFlags = "-O0 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
@@ -12,7 +12,7 @@ local CFiles = {
 	"Source/Main.c",
 	"Source/LowRenderer/LowLevelRenderer.c",
 	"Source/Logging/Logger.c",
-	"Source/Parser/XmlParser.c",
+	"Source/Engine/XmlParser/XmlParser.c",
 	"Source/Engine/EngineMain.c",
 	"Source/Engine/ProjectParser.c",
 	"Source/Engine/Renderer/Renderer.c",

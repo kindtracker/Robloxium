@@ -1,6 +1,8 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
 
+#include "Engine.h"
+#include "Instance.h"
 #include "LowLevelRenderer.h"
 #include "Robloxium.h"
 
@@ -14,11 +16,14 @@ int EngineRun(const char *ProjectPath) {
   size_t Size = ftell(FilePtr);
   fseek(FilePtr, 0, SEEK_SET);
 
-  char *Project = Malloc(Size + 1);
-  fread(Project, Size, 1, FilePtr);
-  Project[Size] = '\0';
+  char *ProjectText = Malloc(Size + 1);
+  fread(ProjectText, Size, 1, FilePtr);
+  ProjectText[Size] = '\0';
 
   fclose(FilePtr);
+
+  InstanceType *Project = EngineProjectParse(ProjectText);
+  free(ProjectText);
 
   LlrCreateWindow(Window, Renderer);
   LlrRunMainLoop(Window, Renderer);
