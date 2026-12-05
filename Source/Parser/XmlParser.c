@@ -38,7 +38,7 @@ static TokenType *XmlTokenizeText(const char *Text) {
         Text++;
       }
 
-      TokenType *Token = calloc(1, sizeof(TokenType));
+      TokenType *Token = Malloc(sizeof(TokenType));
       Token->Kind = Kind;
 
       if (Tail) {
@@ -52,7 +52,7 @@ static TokenType *XmlTokenizeText(const char *Text) {
     }
 
     if (*Text == '>') {
-      TokenType *Token = calloc(1, sizeof(TokenType));
+      TokenType *Token = Malloc(sizeof(TokenType));
       Token->Kind = TokenEndTag;
 
       if (Tail) {
@@ -67,7 +67,7 @@ static TokenType *XmlTokenizeText(const char *Text) {
     }
 
     if (*Text == '=') {
-      TokenType *Token = calloc(1, sizeof(TokenType));
+      TokenType *Token = Malloc(sizeof(TokenType));
       Token->Kind = TokenEqual;
 
       if (Tail) {
@@ -82,7 +82,7 @@ static TokenType *XmlTokenizeText(const char *Text) {
     }
 
     if (*Text == '/') {
-      TokenType *Token = calloc(1, sizeof(TokenType));
+      TokenType *Token = Malloc(sizeof(TokenType));
       Token->Kind = TokenSlash;
 
       if (Tail) {
@@ -110,9 +110,9 @@ static TokenType *XmlTokenizeText(const char *Text) {
 
       size_t Length = Text - Start;
 
-      TokenType *Token = calloc(1, sizeof(TokenType));
+      TokenType *Token = Malloc(sizeof(TokenType));
       Token->Kind = TokenString;
-      Token->Value = malloc(Length + 1);
+      Token->Value = Malloc(Length + 1);
 
       memcpy(Token->Value, Start, Length);
       Token->Value[Length] = '\0';
@@ -143,9 +143,9 @@ static TokenType *XmlTokenizeText(const char *Text) {
 
     size_t Length = Text - Start;
 
-    TokenType *Token = calloc(1, sizeof(TokenType));
+    TokenType *Token = Malloc(sizeof(TokenType));
     Token->Kind = TokenIdent;
-    Token->Value = malloc(Length + 1);
+    Token->Value = Malloc(Length + 1);
 
     memcpy(Token->Value, Start, Length);
     Token->Value[Length] = '\0';
@@ -175,7 +175,7 @@ static void XmlFreeTokens(TokenType *Token) {
 
 static char *XmlDuplicate(const char *Text) {
   size_t Length = strlen(Text);
-  char *Copy = malloc(Length + 1);
+  char *Copy = Malloc(Length + 1);
 
   if (!Copy) {
     return NULL;
@@ -207,7 +207,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
       return RobloxiumFail;
     }
 
-    XmlAttribute *Attribute = calloc(1, sizeof(XmlAttribute));
+    XmlAttribute *Attribute = Malloc(sizeof(XmlAttribute));
     Attribute->Name = XmlDuplicate((*Token)->Value);
 
     *Token = (*Token)->Next;
@@ -274,7 +274,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
     }
 
     if ((*Token)->Kind == TokenStartTag) {
-      XmlNode *Child = calloc(1, sizeof(XmlNode));
+      XmlNode *Child = Malloc(sizeof(XmlNode));
 
       if (XmlParseElement(Token, Child) != RobloxiumOk) {
         return RobloxiumFail;
@@ -310,7 +310,7 @@ XmlNode *XmlParseText(const char *Text) {
     return NULL;
   }
 
-  XmlNode *Node = calloc(1, sizeof(XmlNode));
+  XmlNode *Node = Malloc(sizeof(XmlNode));
 
   if (XmlParseElement(&Token, Node) != RobloxiumOk) {
     free(Node);
