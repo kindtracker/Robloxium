@@ -1,7 +1,7 @@
 local Prefix = ""
 local CFlags =
 	"-O0 -Wall -Wextra -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser"
-local LDFlags = "-O0 -lSDL2 -lglad"
+local LDFlags = "-O0 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
 local Linker = Prefix .. "cc"
@@ -18,12 +18,9 @@ local CFiles = {
 	"Source/Engine/Instance.c",
 	"Source/Engine/Rng.c",
 	"Source/Engine/Renderer/Renderer.c",
-}
 
-local function Fail(Message)
-	io.stderr:write(Message .. "\n")
-	os.exit(1)
-end
+	"Vendors/Glad/src/gl.c",
+}
 
 local function Run(Command, ...)
 	Command = string.format(Command, ...)

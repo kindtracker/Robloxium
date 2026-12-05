@@ -26,8 +26,8 @@ int EngineRender(SDL_GLContext *GlContext, InstanceType *RobloxiumRoot) {
   return RobloxiumOk;
 }
 
-int EnginRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
-                     InstanceType *RootInstance) {
+int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
+                      InstanceType *RootInstance) {
   LogTrace("Entering main loop");
 
   bool Running = true;
