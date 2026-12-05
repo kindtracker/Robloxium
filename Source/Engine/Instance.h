@@ -1,4 +1,5 @@
 #pragma once
+#include <stdint.h>
 
 typedef struct {
   float X;
@@ -11,11 +12,14 @@ struct InstanceType {
   const char *ClassName; // String
   const char *Name;      // String
   uint64_t UniqueId;     // Number (uint64_t)
-  Vector3Type *Position; // Vector3
-  Vector3Type *Size;     // Vector3
+  Vector3Type Position;  // Vector3
+  Vector3Type Size;      // Vector3
   bool Anchored;         // Boolean
   bool CanCollide;       // Boolean
 
   InstanceType *Children; // Instance
   InstanceType *Next;     // Instance
+  InstanceType *Parent;   // Instance
 };
+
+InstanceType *EngineCreateInstance(const char *ClassName, InstanceType *Parent);

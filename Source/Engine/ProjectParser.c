@@ -10,7 +10,7 @@
 #include "XmlParser/XmlParser.h"
 
 static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
-  InstanceType *Instance = Malloc(sizeof(InstanceType));
+  InstanceType *Instance = EngineCreateInstance(NULL, NULL);
 
   Instance->ClassName = Xml->Name;
 
@@ -52,17 +52,18 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
             strcmp(Property->Name, "string") == 0) {
           Instance->Name = Property->Value;
         } else if (strcmp(Name, "Position") == 0 || strcmp(Name, "Size") == 0) {
-          Vector3Type *Vector = Malloc(sizeof(Vector3Type));
+          Vector3Type Vector;
+          memset(&Vector, 0, sizeof(Vector3Type));
 
           for (XmlNode *Axis = Property->Children; Axis; Axis = Axis->Next) {
             float Value = Axis->Value ? strtof(Axis->Value, NULL) : 0.0f;
 
             if (strcmp(Axis->Name, "X") == 0) {
-              Vector->X = Value;
+              Vector.X = Value;
             } else if (strcmp(Axis->Name, "Y") == 0) {
-              Vector->Y = Value;
+              Vector.Y = Value;
             } else if (strcmp(Axis->Name, "Z") == 0) {
-              Vector->Z = Value;
+              Vector.Z = Value;
             }
           }
 

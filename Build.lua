@@ -15,6 +15,8 @@ local CFiles = {
 	"Source/Engine/XmlParser/XmlParser.c",
 	"Source/Engine/EngineMain.c",
 	"Source/Engine/ProjectParser.c",
+	"Source/Engine/Instance.c",
+	"Source/Engine/Rng.c",
 	"Source/Engine/Renderer/Renderer.c",
 }
 

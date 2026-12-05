@@ -1,0 +1,18 @@
+#include "Instance.h"
+#include "Rng.h"
+#include "Robloxium.h"
+
+InstanceType *EngineCreateInstance(const char *ClassName,
+                                   InstanceType *Parent) {
+  InstanceType *Instance = Malloc(sizeof(InstanceType));
+  Instance->ClassName = ClassName ? ClassName : "Instance";
+  Instance->Name = ClassName ? ClassName : "Instance";
+  Instance->UniqueId = Rng64();
+  Instance->Position = (Vector3Type){.X = 0, .Y = 0, .Z = 0};
+  Instance->Size = (Vector3Type){.X = 0, .Y = 0, .Z = 0};
+  Instance->Anchored = true;
+  Instance->CanCollide = true;
+  Instance->Parent = Parent;
+
+  return Instance;
+}
