@@ -8,7 +8,7 @@
 #include "Robloxium.h"
 
 static SDL_Window *Window;
-static SDL_GLContext *GlContext;
+static SDL_GLContext GlContext;
 
 int EngineRun(const char *ProjectPath) {
   FILE *FilePtr = fopen(ProjectPath, "r");
@@ -26,9 +26,9 @@ int EngineRun(const char *ProjectPath) {
   InstanceType *RobloxiumInstance = EngineProjectParse(ProjectText);
   free(ProjectText);
 
-  LlrCreateWindow(Window, GlContext);
+  LlrCreateWindow(&Window, &GlContext);
   EngineRunMainLoop(Window, GlContext, RobloxiumInstance);
-  LlrCloseWindow(Window);
+  LlrCloseWindow(Window, GlContext);
 
   free(RobloxiumInstance);
 

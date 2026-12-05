@@ -3,5 +3,5 @@
 
 #include "Instance.h"
 
-int LlrCreateWindow(SDL_Window *Window, SDL_GLContext *GlContext);
-int LlrCloseWindow(SDL_Window *Window);
+int LlrCreateWindow(SDL_Window **Window, SDL_GLContext *GlContext);
+int LlrCloseWindow(SDL_Window *Window, SDL_GLContext *GlContext);
