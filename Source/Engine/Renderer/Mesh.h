@@ -1,4 +1,5 @@
 #pragma once
+#include "Shader.h"
 #include "glad/gl.h"
 
 typedef struct {
@@ -8,10 +9,6 @@ typedef struct {
   GLsizei Vco;
 } MeshType;
 
-typedef struct {
-  GLuint Program;
-} ShaderType;
-
 MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
                            uint32_t *Triangles, uint32_t TriangleCount);
-int EngineRenderMesh(MeshType *Mesh);
+int EngineRenderMesh(ShaderType *ProgramShader, MeshType *Mesh);

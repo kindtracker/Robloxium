@@ -1,8 +1,8 @@
 #pragma once
+#include "Constants.h"
+#include "Logging/Logger.h"
 #include <stdlib.h>
 #include <string.h>
-
-#include "Logging/Logger.h"
 
 #define RobloxiumOk 1
 #define RobloxiumFail 0

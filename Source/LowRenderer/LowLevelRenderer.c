@@ -1,13 +1,12 @@
+#include "Instance.h"
+#include "Renderer.h"
+#include "Robloxium.h"
 #include "glad/gl.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL_video.h>
 #include <stdbool.h>
 #include <stdio.h>
-
-#include "Instance.h"
-#include "Renderer.h"
-#include "Robloxium.h"
 
 int LlrCreateWindow(SDL_Window **Window, SDL_GLContext *GlContext) {
   LogTrace("Initializing video");

@@ -1,4 +1,5 @@
 #pragma once
+#include "glad/gl.h"
 
 enum { VertexShaderType, FragmentShaderType, ProgramShaderType };
 
@@ -11,5 +12,5 @@ struct ShaderType {
   ShaderType *Next;
 };
 
-ShaderType *LoadShader(const char *VertexShaderFile,
-                       const char *FragmentShaderFile);
+ShaderType *CompileShaders(const char *VertexShaderFile,
+                           const char *FragmentShaderFile);

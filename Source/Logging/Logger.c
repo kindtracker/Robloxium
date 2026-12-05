@@ -1,9 +1,8 @@
+#include "Logger.h"
+#include "Robloxium.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
-#include "Logger.h"
-#include "Robloxium.h"
 
 static const char *LevelStrings[] = {"Trace", "Debug", "Info",
                                      "Warn",  "Error", "Fatal"};

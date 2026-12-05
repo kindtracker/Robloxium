@@ -1,7 +1,7 @@
-#include "glad/gl.h"
-
 #include "Mesh.h"
 #include "Robloxium.h"
+#include "Shader.h"
+#include "glad/gl.h"
 
 MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
                            uint32_t *Triangles, uint32_t TriangleCount) {
@@ -25,7 +25,10 @@ MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
   return Mesh;
 }
 
-int EngineRenderMesh(MeshType *Mesh) {
+int EngineRenderMesh(ShaderType *ProgramShader, MeshType *Mesh) {
+  glUseProgram(ProgramShader->Id);
+  glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+
   glBindVertexArray(Mesh->Vao);
 
   glEnableVertexAttribArray(0);

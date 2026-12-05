@@ -1,7 +1,6 @@
-#include <stdio.h>
-
 #include "File.h"
 #include "Robloxium.h"
+#include <stdio.h>
 
 const char *Fopen(const char *FileName) {
   FILE *FilePtr = fopen(FileName, "r");

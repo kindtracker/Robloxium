@@ -1,10 +1,14 @@
+#include "Renderer.h"
+#include "Constants.h"
+#include "Engine.h"
+#include "Mesh.h"
+#include "Robloxium.h"
+#include "Shader.h"
 #include "glad/gl.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_video.h>
 
-#include "Engine.h"
-#include "Renderer.h"
-#include "Robloxium.h"
+static ShaderType *ProgramShader;
 
 static int EngineRenderInstance(SDL_GLContext *GlContext,
                                 InstanceType *Instance) {
@@ -15,13 +19,65 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
     ChildInstance = ChildInstance->Next;
   }
 
-  // printf("%s\n", Instance->ClassName);
+  if (strcmp(Instance->ClassName, "Part") == 0) {
+    float X = Instance->Position.X;
+    float Y = Instance->Position.Y;
+    float Z = Instance->Position.Z;
+
+    float HalfX = Instance->Size.X / 2.0f;
+    float HalfY = Instance->Size.Y / 2.0f;
+    float HalfZ = Instance->Size.Z / 2.0f;
+
+    float Vertices[] = {
+        X - HalfX, Y - HalfY, Z - HalfZ, // 0
+        X + HalfX, Y - HalfY, Z - HalfZ, // 1
+        X + HalfX, Y + HalfY, Z - HalfZ, // 2
+        X - HalfX, Y + HalfY, Z - HalfZ, // 3
+        X - HalfX, Y - HalfY, Z + HalfZ, // 4
+        X + HalfX, Y - HalfY, Z + HalfZ, // 5
+        X + HalfX, Y + HalfY, Z + HalfZ, // 6
+        X - HalfX, Y + HalfY, Z + HalfZ  // 7
+    };
+
+    unsigned int Triangles[] = {// Front
+                                4, 5, 6, 6, 7, 4,
+
+                                // Back
+                                1, 0, 3, 3, 2, 1,
+
+                                // Left
+                                0, 4, 7, 7, 3, 0,
+
+                                // Right
+                                5, 1, 2, 2, 6, 5,
+
+                                // Top
+                                7, 6, 2, 2, 3, 7,
+
+                                // Bottom
+                                0, 1, 5, 5, 4, 0};
+
+    MeshType *Mesh = EngineCreateMesh(Vertices, 8, Triangles, 12);
+
+    EngineRenderMesh(ProgramShader, Mesh);
+    free(Mesh);
+  }
 
   return RobloxiumOk;
 }
 
 int EngineRender(SDL_GLContext *GlContext, InstanceType *RobloxiumRoot) {
   EngineRenderInstance(GlContext, RobloxiumRoot);
+
+  return RobloxiumOk;
+}
+
+int EngineRendererInitialize(SDL_Window *Window, SDL_GLContext *GlContext) {
+  (void)Window;
+  (void)GlContext;
+
+  ProgramShader =
+      CompileShaders(VertexShaderFileLocation, FragmentShaderFileLocation);
 
   return RobloxiumOk;
 }
