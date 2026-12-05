@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser"
+	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers"
 local LDFlags = "-O0 -g -lSDL2 -fsanitize=undefined,address"
 
 local CCompiler = Prefix .. "cc"
@@ -10,14 +10,17 @@ local Output = "Robloxium"
 
 local CFiles = {
 	"Source/Main.c",
-	"Source/LowRenderer/LowLevelRenderer.c",
 	"Source/Logging/Logger.c",
-	"Source/Engine/XmlParser/XmlParser.c",
-	"Source/Engine/EngineMain.c",
-	"Source/Engine/ProjectParser.c",
+	"Source/LowRenderer/LowLevelRenderer.c",
 	"Source/Engine/Instance.c",
-	"Source/Engine/Rng.c",
+	"Source/Engine/EngineMain.c",
+	"Source/Engine/Random/Rng.c",
+	"Source/Engine/Helpers/File.c",
+	"Source/Engine/Renderer/Mesh.c",
+	"Source/Engine/Renderer/Shader.c",
 	"Source/Engine/Renderer/Renderer.c",
+	"Source/Engine/XmlParser/XmlParser.c",
+	"Source/Engine/Parser/ProjectParser.c",
 
 	"Vendors/Glad/src/gl.c",
 }

@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "Engine.h"
+#include "File.h"
 #include "Instance.h"
 #include "LowLevelRenderer.h"
 #include "Renderer.h"
@@ -11,17 +12,7 @@ static SDL_Window *Window;
 static SDL_GLContext GlContext;
 
 int EngineRun(const char *ProjectPath) {
-  FILE *FilePtr = fopen(ProjectPath, "r");
-
-  fseek(FilePtr, 0, SEEK_END);
-  size_t Size = ftell(FilePtr);
-  fseek(FilePtr, 0, SEEK_SET);
-
-  char *ProjectText = Malloc(Size + 1);
-  fread(ProjectText, Size, 1, FilePtr);
-  ProjectText[Size] = '\0';
-
-  fclose(FilePtr);
+  const char *ProjectText = Fopen(ProjectPath);
 
   InstanceType *RobloxiumInstance = EngineProjectParse(ProjectText);
   free(ProjectText);
