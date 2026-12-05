@@ -3,21 +3,37 @@
 #include <SDL2/SDL_video.h>
 #include <stdio.h>
 
-#include "LowLevelRenderer.h"
+#include "Engine.h"
 #include "Robloxium.h"
 
-SDL_Window *Window;
-SDL_Renderer *Renderer;
-
 int main(int Argc, char *Argv[]) {
-  (void)Argc;
-  (void)Argv;
-
   LogInfo("Booting Robloxium");
 
-  LlrCreateWindow(&Window, &Renderer);
-  LlrRunMainLoop(&Window, &Renderer);
-  LlrCloseWindow(&Window);
+  char *ProjectPath = NULL;
+
+  for (int Idx = 1; Idx < Argc; Idx++) {
+    char *Argument = Argv[Idx];
+
+    if (strcmp(Argument, "-Project") == 0 ||
+        strcmp(Argument, "-ProjectPath") == 0) {
+      Idx++;
+      Argument = Argv[Idx];
+
+      ProjectPath = Argument;
+    }
+  }
+
+  if (ProjectPath == NULL) {
+    LogFatal("No project file");
+  }
+
+  LogInfo("Found project path: %s", ProjectPath);
+
+  if (EngineRun(ProjectPath) == RobloxiumFail) {
+    return 1;
+  } else {
+    return 0;
+  }
 
   return 0;
 }

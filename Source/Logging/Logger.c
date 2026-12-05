@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
 
 #include "Logger.h"
@@ -33,6 +34,10 @@ int Log(int Level, const char *FileName, int Line, const char *Format, ...) {
   putchar('\n');
 
   fflush(stdout);
+
+  if (Level == LogFatalLevel) {
+    exit(1);
+  }
 
   return RobloxiumOk;
 }

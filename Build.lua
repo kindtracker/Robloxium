@@ -1,5 +1,6 @@
 local Prefix = ""
-local CFlags = "-O0 -Wall -Wextra -IInclude -ISource -ISource/Renderer -ISource/Logging -ISource/Parser"
+local CFlags =
+	"-O0 -Wall -Wextra -IInclude -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine"
 local LDFlags = "-O0 -lSDL2"
 
 local CCompiler = Prefix .. "cc"
@@ -9,9 +10,12 @@ local Output = "Robloxium"
 
 local CFiles = {
 	"Source/Main.c",
-	"Source/Renderer/LowLevelRenderer.c",
+	"Source/LowRenderer/LowLevelRenderer.c",
 	"Source/Logging/Logger.c",
 	"Source/Parser/XmlParser.c",
+	"Source/Engine/EngineMain.c",
+	"Source/Engine/ProjectParser.c",
+	"Source/Engine/Renderer/Renderer.c",
 }
 
 local function Fail(Message)
