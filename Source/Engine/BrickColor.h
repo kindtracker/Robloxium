@@ -130,7 +130,7 @@ enum {
   BrickColorPink = 1016
 };
 
-Color3Type *EngineBrickColorToColor3(int Number);
+Color3Type EngineBrickColorToColor3(int Number);
 int EngineGetClosestBrickColor(Color3Type *Color);
 const char *EngineBrickColorToString(int Number);
 int EngineStringToBrickColor(const char *Name);

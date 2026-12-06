@@ -142,16 +142,17 @@ static const BrickColorType BrickColors[] = {
     {1017, "Deep orange", 255, 175, 0},
 };
 
-Color3Type *EngineBrickColorToColor3(int Number) {
-  Color3Type *Color = Malloc(sizeof(Color3Type));
+Color3Type EngineBrickColorToColor3(int Number) {
+  Color3Type Color;
+  memset(&Color, 0, sizeof(Color3Type));
 
   for (size_t Index = 0; Index < sizeof(BrickColors) / sizeof(BrickColors[0]);
        Index++) {
 
     if (BrickColors[Index].Number == Number) {
-      Color->R = BrickColors[Index].R / 255.0f;
-      Color->G = BrickColors[Index].G / 255.0f;
-      Color->B = BrickColors[Index].B / 255.0f;
+      Color.R = BrickColors[Index].R / 255.0f;
+      Color.G = BrickColors[Index].G / 255.0f;
+      Color.B = BrickColors[Index].B / 255.0f;
 
       return Color;
     }

@@ -77,10 +77,10 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
           Instance->CanCollide = strcmp(Property->Value, "true") == 0;
         } else if (strcmp(Name, "BrickColor") == 0) {
           int BrickColor = EngineStringToBrickColor(Property->Value);
-          Color3Type *Color = EngineBrickColorToColor3(BrickColor);
-          Instance->Color = *Color;
+          Color3Type Color = EngineBrickColorToColor3(BrickColor);
+          Instance->Color = Color;
         } else if (strcmp(Name, "Color") == 0) {
-          Color3Type *Color = Malloc(sizeof(Color3Type));
+          Color3Type *Color = &Instance->Color;
 
           const char *Token = strtok(Property->Value, ", ");
           int Idx = 0;
