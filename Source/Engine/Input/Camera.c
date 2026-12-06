@@ -7,6 +7,8 @@ Vector3Type CameraOrientation = {0};
 
 int EngineCameraUpdate(Vector2Type MousePosition, uint32_t State,
                        float DeltaTime) {
+  (void)State;
+
   Vector2Type MouseVelocity =
       (Vector2Type){.X = MousePosition.X - OldMousePositon.X,
                     .Y = MousePosition.Y - OldMousePositon.Y};

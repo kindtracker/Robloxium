@@ -5,6 +5,8 @@
 #include <SDL2/SDL_mouse.h>
 
 int EngineInputUpdate(SDL_Window *Window, float DeltaTime) {
+  (void)Window;
+
   int MouseX;
   int MouseY;
 

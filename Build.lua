@@ -1,10 +1,10 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -Wno-discarded-qualifiers -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
-local LDFlags = "-O0 -g -lSDL2 -lm -fsanitize=undefined,address"
+	"-O0 -g1 -Wall -Wextra -Wno-discarded-qualifiers -pipe -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
+local LDFlags = "-lSDL2 -lm"
 
-local CCompiler = Prefix .. "cc"
-local Linker = Prefix .. "cc"
+local CCompiler = Prefix .. "ccache cc"
+local Linker = Prefix .. "ccache cc"
 
 local Output = "Robloxium"
 
@@ -40,6 +40,7 @@ local function Run(Command, ...)
 end
 
 local ObjectFiles = {}
+local Commands = {}
 
 Run("rm -rf Build")
 Run("mkdir -p Build")
@@ -49,10 +50,35 @@ for _, CFile in ipairs(CFiles) do
 	local Folder = CFile:match("(.+)/[^/]+$")
 
 	Run("mkdir -p Build/%s", Folder)
-	Run("%s %s -c %s -o %s", CCompiler, CFlags, CFile, ObjectFile)
+
+	local Command = string.format("%s %s -c %s -o %s", CCompiler, CFlags, CFile, ObjectFile)
 
 	table.insert(ObjectFiles, ObjectFile)
+	table.insert(Commands, Command)
 end
+
+Run("mkdir -p Build")
+
+local Script = io.open("Build/Compile.sh", "w")
+
+Script:write("#!/bin/sh\n")
+Script:write("STATUS=0\n")
+
+for Index, Command in ipairs(Commands) do
+	Script:write(string.format("(echo '[%d/%d] %s'; %s) &\n", Index, #Commands, Command, Command))
+end
+
+Script:write([[
+for PID in $(jobs -p); do
+    wait "$PID" || STATUS=1
+done
+
+exit "$STATUS"
+]])
+
+Script:close()
+
+Run("sh Build/Compile.sh")
 
 ObjectFiles = table.concat(ObjectFiles, " ")
 
