@@ -129,6 +129,8 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
       if (Event.type == SDL_QUIT) {
         Running = false;
       }
+
+      EngieneInputCallback(&Event);
     }
 
     SDL_GetWindowSize(Window, &Width, &Height);

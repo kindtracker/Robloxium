@@ -16,7 +16,6 @@ local CFiles = {
 	"Source/Engine/EngineMain.c",
 	"Source/Engine/Random/Rng.c",
 	"Source/Engine/Input/Input.c",
-	"Source/Engine/Input/Camera.c",
 	"Source/Engine/Helpers/File.c",
 	"Source/Engine/Renderer/Mesh.c",
 	"Source/Engine/Renderer/Shader.c",
