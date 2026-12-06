@@ -12,9 +12,9 @@
         </Vector3>
 
         <Vector3 Name="Size">
-          <X>512</X>
+          <X>32</X>
           <Y>16</Y>
-          <Z>512</Z>
+          <Z>32</Z>
         </Vector3>
 
         <string Name="Name">Baseplate</string>

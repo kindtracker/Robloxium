@@ -63,14 +63,14 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
         X + HalfX, Y + HalfY, Z + HalfZ, -1, -1,
 
         // Top (+Y)
-        X - HalfX, Y + HalfY, Z + HalfZ, -1, -1, X + HalfX, Y + HalfY,
-        Z + HalfZ, RepeatX, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatX,
-        RepeatZ, X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatZ,
+        X - HalfX, Y + HalfY, Z + HalfZ, 0, 0, X + HalfX, Y + HalfY, Z + HalfZ,
+        RepeatX, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatX, RepeatZ,
+        X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatZ,
 
         // Bottom (-Y)
-        X - HalfX, Y - HalfY, Z - HalfZ, -1, -1, X + HalfX, Y - HalfY,
-        Z - HalfZ, RepeatX, 0, X + HalfX, Y - HalfY, Z + HalfZ, RepeatX,
-        RepeatZ, X - HalfX, Y - HalfY, Z + HalfZ, 0, RepeatZ};
+        X - HalfX, Y - HalfY, Z - HalfZ, 0, 0, X + HalfX, Y - HalfY, Z - HalfZ,
+        RepeatX, 0, X + HalfX, Y - HalfY, Z + HalfZ, RepeatX, RepeatZ,
+        X - HalfX, Y - HalfY, Z + HalfZ, 0, RepeatZ};
 
     uint32_t Triangles[] = {0,  1,  2,  2,  3,  0,  4,  5,  6,  6,  7,  4,
                             8,  9,  10, 10, 11, 8,  12, 13, 14, 14, 15, 12,
