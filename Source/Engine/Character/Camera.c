@@ -10,7 +10,7 @@ Vector3Type CameraOrientation = {0};
 Vector3Type CameraPosition = {0};
 
 int EngineCameraUpdate(Vector2Type MousePosition, uint32_t State,
-                       float DeltaTime) {
+                       uint8_t *Keyboard, float DeltaTime) {
   (void)State;
 
   if (State & SDL_BUTTON(3) || EngineShiftLock) {
@@ -31,6 +31,45 @@ int EngineCameraUpdate(Vector2Type MousePosition, uint32_t State,
     CameraOrientation.X -= CameraYawLimit;
     CameraOrientation.Y =
         fmaxf(-CameraPitchLimit, fminf(CameraPitchLimit, CameraOrientation.Y));
+  }
+
+  float Yaw = -CameraOrientation.X;
+  float Pitch = CameraOrientation.Y;
+  float SinYaw = sinf(Yaw);
+  float CosYaw = cosf(Yaw);
+  float SinPitch = sinf(Pitch);
+  float CosPitch = cosf(Pitch);
+
+  float Speed = WalkSpeed * DeltaTime;
+
+  if (Keyboard[SDL_SCANCODE_D]) {
+    CameraPosition.X += SinYaw * Speed;
+    CameraPosition.Z += CosYaw * Speed;
+  }
+
+  if (Keyboard[SDL_SCANCODE_A]) {
+    CameraPosition.X -= SinYaw * Speed;
+    CameraPosition.Z -= CosYaw * Speed;
+  }
+
+  if (Keyboard[SDL_SCANCODE_S]) {
+    CameraPosition.X -= CosYaw * Speed;
+    CameraPosition.Y -= SinPitch * Speed;
+    CameraPosition.Z += SinYaw * Speed;
+  }
+
+  if (Keyboard[SDL_SCANCODE_W]) {
+    CameraPosition.X += CosYaw * Speed;
+    CameraPosition.Y += SinPitch * Speed;
+    CameraPosition.Z -= SinYaw * Speed;
+  }
+
+  if (Keyboard[SDL_SCANCODE_SPACE]) {
+    CameraPosition.Y += Speed;
+  }
+
+  if (Keyboard[SDL_SCANCODE_LCTRL]) {
+    CameraPosition.Y -= Speed;
   }
 
   MouseOffset = MousePosition;

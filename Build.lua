@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g1 -Wall -Wextra -Wno-discarded-qualifiers -pipe -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
+	"-O0 -g1 -Wall -Wextra -Wno-discarded-qualifiers -Wno-switch -pipe -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
 local LDFlags = "-lSDL2 -lm"
 
 local CCompiler = Prefix .. "ccache cc"

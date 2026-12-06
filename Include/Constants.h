@@ -11,3 +11,5 @@
 #define SkyColorRed 0.51372549f
 #define SkyColorGreen 0.74901961f
 #define SkyColorBlue 0.85490196f
+
+#define WalkSpeed 128

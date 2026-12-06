@@ -16,7 +16,9 @@ int EngineInputUpdate(SDL_Window *Window, float DeltaTime) {
   uint32_t State = SDL_GetMouseState(&MouseX, &MouseY);
   Vector2Type MousePosition = (Vector2Type){.X = MouseX, .Y = MouseY};
 
-  EngineCameraUpdate(MousePosition, State, DeltaTime);
+  uint8_t *Keyboard = SDL_GetKeyboardState(NULL);
+
+  EngineCameraUpdate(MousePosition, State, Keyboard, DeltaTime);
 
   return RobloxiumOk;
 }
@@ -35,4 +37,6 @@ int EngieneInputCallback(SDL_Event *Event) {
       EngineShiftLock = false;
     }
   }
+
+  return RobloxiumOk;
 }
