@@ -7,9 +7,18 @@ uniform vec3 PartColor;
 uniform sampler2D StudTexture;
 
 void main() {
-  vec4 TextureValue = texture(StudTexture, Uv);
-  vec3 RGB = mix(vec3(PartColor), PartColor * TextureValue.rgb,
-                TextureValue.a);
+  if (Uv.x < 0.0 || Uv.y < 0.0) {
+    FragColor = vec4(PartColor, 1.0);
+    return;
+  }
 
-  FragColor = vec4(RGB, 1.0);
+  vec4 TextureValue = texture(StudTexture, Uv);
+
+  vec3 Rgb = mix(
+      PartColor,
+      PartColor * TextureValue.rgb,
+      TextureValue.a
+  );
+
+  FragColor = vec4(Rgb, 1.0);
 }
