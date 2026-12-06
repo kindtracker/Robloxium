@@ -1,7 +1,9 @@
 #include "Mesh.h"
+#include "Camera.h"
 #include "Robloxium.h"
 #include "Shader.h"
 #include "glad/gl.h"
+#include <cglm/cglm.h>
 
 MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
                            uint32_t *Triangles, uint32_t TriangleCount) {
@@ -25,7 +27,15 @@ MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
   return Mesh;
 }
 
-int EngineRenderMesh(ShaderType *ProgramShader, MeshType *Mesh) {
+int EngineRenderMesh(MeshType *Mesh, ShaderType *ProgramShader, mat4 View,
+                     mat4 Projection) {
+  GLint ViewLocation = glGetUniformLocation(ProgramShader->Id, "uView");
+  GLint ProjectionLocation =
+      glGetUniformLocation(ProgramShader->Id, "uProjection");
+
+  glUniformMatrix4fv(ViewLocation, 1, GL_FALSE, (float *)View);
+  glUniformMatrix4fv(ProjectionLocation, 1, GL_FALSE, (float *)Projection);
+
   glUseProgram(ProgramShader->Id);
   glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 

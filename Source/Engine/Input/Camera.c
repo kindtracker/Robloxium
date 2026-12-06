@@ -1,4 +1,4 @@
-#include "Camera.h"
+#include "ICamera.h"
 #include "Robloxium.h"
 
 static Vector2Type OldMousePositon = {0};
@@ -24,8 +24,6 @@ int EngineCameraUpdate(Vector2Type MousePosition, uint32_t State,
   CameraOrientation.X -= CameraYawLimit;
   CameraOrientation.Y =
       fmaxf(-CameraPitchLimit, fminf(CameraPitchLimit, CameraOrientation.Y));
-
-  printf("%f %f\n", CameraOrientation.X, CameraOrientation.Y);
 
   OldMousePositon = MousePosition;
   return RobloxiumOk;

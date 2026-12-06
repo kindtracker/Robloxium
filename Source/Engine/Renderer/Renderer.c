@@ -1,4 +1,5 @@
 #include "Renderer.h"
+#include "Camera.h"
 #include "Constants.h"
 #include "Engine.h"
 #include "Input.h"
@@ -8,8 +9,11 @@
 #include "glad/gl.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_video.h>
+#include <cglm/cglm.h>
 
 static ShaderType *ProgramShader;
+static mat4 View;
+static mat4 Projection;
 
 static int EngineRenderInstance(SDL_GLContext *GlContext,
                                 InstanceType *Instance) {
@@ -60,7 +64,7 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
 
     MeshType *Mesh = EngineCreateMesh(Vertices, 8, Triangles, 12);
 
-    EngineRenderMesh(ProgramShader, Mesh);
+    EngineRenderMesh(Mesh, ProgramShader, View, Projection);
     free(Mesh);
   }
 
@@ -79,6 +83,32 @@ int EngineRendererInitialize(SDL_Window *Window, SDL_GLContext *GlContext) {
 
   ProgramShader =
       CompileShaders(VertexShaderFileLocation, FragmentShaderFileLocation);
+
+  return RobloxiumOk;
+}
+
+static int EngineCalculateProjection(int Width, int Height) {
+  float Yaw = CameraOrientation.X;
+  float Pitch = CameraOrientation.Y;
+
+  float DirectionX = cosf(Pitch) * cosf(Yaw);
+  float DirectionY = sinf(Pitch);
+  float DirectionZ = cosf(Pitch) * sinf(Yaw);
+
+  vec3 CameraTarget = {CameraPosition.X + DirectionX,
+                       CameraPosition.Y + DirectionY,
+                       CameraPosition.Z + DirectionZ};
+
+  vec3 CameraUp = {0.0f, 1.0f, 0.0f};
+
+  glm_lookat((vec3){CameraPosition.X, CameraPosition.Y, CameraPosition.Z},
+             CameraTarget, CameraUp, View);
+
+  glm_perspective(glm_rad(FieldOfView),  // Field of view
+                  (float)Width / Height, // Aspect ratio
+                  0.1f,                  // Near plane
+                  1024,                  // Far plane
+                  Projection);
 
   return RobloxiumOk;
 }
@@ -111,6 +141,8 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
     float DeltaTime = (float)((CurrentTime - LastTime) / Frequency);
 
     LastTime = CurrentTime;
+
+    EngineCalculateProjection(Width, Height);
 
     EngineInputUpdate(Window, DeltaTime);
     EngineRender(GlContext, RootInstance);
