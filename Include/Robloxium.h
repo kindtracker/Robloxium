@@ -16,3 +16,5 @@
     memset(Memory, 0, Size);                                                   \
     Memory;                                                                    \
   })
+
+#define StrDup(String) strcpy(Malloc(strlen(String) + 1), String)

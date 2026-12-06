@@ -9,9 +9,7 @@
 #include <string.h>
 
 static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
-  InstanceType *Instance = EngineCreateInstance(NULL, NULL);
-
-  Instance->ClassName = Xml->Name;
+  InstanceType *Instance = EngineCreateInstance(Xml->Name, NULL);
 
   const char *Id = NULL;
 
@@ -49,7 +47,8 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
 
         if (strcmp(Name, "Name") == 0 &&
             strcmp(Property->Name, "string") == 0) {
-          Instance->Name = Property->Value;
+          free(Instance->Name);
+          Instance->Name = StrDup(Property->Value);
         } else if (strcmp(Name, "Position") == 0 || strcmp(Name, "Size") == 0) {
           Vector3Type Vector;
           memset(&Vector, 0, sizeof(Vector3Type));
@@ -90,7 +89,7 @@ InstanceType *EngineProjectParse(const char *ProjectText) {
   XmlNode *ProjectXml = XmlParseText(ProjectText);
 
   InstanceType *RobloxiumInstance = Malloc(sizeof(InstanceType));
-  RobloxiumInstance->ClassName = ProjectXml->Name;
+  RobloxiumInstance->ClassName = StrDup(ProjectXml->Name);
 
   InstanceType **NextService = &RobloxiumInstance->Children;
 
@@ -99,6 +98,8 @@ InstanceType *EngineProjectParse(const char *ProjectText) {
     *NextService = EngineConvertInstanceXml(Service);
     NextService = &(*NextService)->Next;
   }
+
+  XmlDestroyNode(ProjectXml);
 
   return RobloxiumInstance;
 }

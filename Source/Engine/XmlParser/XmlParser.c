@@ -173,14 +173,6 @@ static void XmlFreeTokens(TokenType *Token) {
   }
 }
 
-static char *XmlDuplicate(const char *Text) {
-  size_t Length = strlen(Text);
-  char *Copy = Malloc(Length + 1);
-
-  memcpy(Copy, Text, Length + 1);
-  return Copy;
-}
-
 int XmlParseElement(TokenType **Token, XmlNode *Node) {
   if (!*Token || (*Token)->Kind != TokenStartTag) {
     return RobloxiumFail;
@@ -192,7 +184,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
     return RobloxiumFail;
   }
 
-  Node->Name = XmlDuplicate((*Token)->Value);
+  Node->Name = StrDup((*Token)->Value);
   *Token = (*Token)->Next;
 
   XmlAttribute *AttributeTail = NULL;
@@ -204,7 +196,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
     }
 
     XmlAttribute *Attribute = Malloc(sizeof(XmlAttribute));
-    Attribute->Name = XmlDuplicate((*Token)->Value);
+    Attribute->Name = StrDup((*Token)->Value);
 
     *Token = (*Token)->Next;
 
@@ -218,7 +210,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
       return RobloxiumFail;
     }
 
-    Attribute->Value = XmlDuplicate((*Token)->Value);
+    Attribute->Value = StrDup((*Token)->Value);
 
     if (Node->Attributes) {
       AttributeTail->Next = Attribute;
@@ -287,7 +279,7 @@ int XmlParseElement(TokenType **Token, XmlNode *Node) {
     }
 
     if ((*Token)->Kind == TokenIdent) {
-      Node->Value = XmlDuplicate((*Token)->Value);
+      Node->Value = StrDup((*Token)->Value);
       *Token = (*Token)->Next;
       continue;
     }
@@ -317,4 +309,36 @@ XmlNode *XmlParseText(const char *Text) {
   XmlFreeTokens(Tokens);
 
   return Node;
+}
+
+int XmlDestroyNode(XmlNode *Node) {
+  if (!Node) {
+    return RobloxiumOk;
+  }
+
+  XmlNode *Child = Node->Children;
+
+  while (Child) {
+    XmlNode *Next = Child->Next;
+    XmlDestroyNode(Child);
+    Child = Next;
+  }
+
+  XmlAttribute *Attribute = Node->Attributes;
+
+  while (Attribute) {
+    XmlAttribute *Next = Attribute->Next;
+
+    free(Attribute->Name);
+    free(Attribute->Value);
+    free(Attribute);
+
+    Attribute = Next;
+  }
+
+  free(Node->Name);
+  free(Node->Value);
+  free(Node);
+
+  return RobloxiumOk;
 }

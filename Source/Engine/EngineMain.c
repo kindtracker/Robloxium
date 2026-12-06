@@ -21,7 +21,7 @@ int EngineRun(const char *ProjectPath) {
   EngineRunMainLoop(Window, GlContext, RobloxiumInstance);
   LlrCloseWindow(Window, GlContext);
 
-  free(RobloxiumInstance);
+  EngineDestroyInstance(RobloxiumInstance);
 
   return RobloxiumOk;
 }

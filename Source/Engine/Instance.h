@@ -14,6 +14,7 @@ typedef struct {
 
 typedef struct InstanceType InstanceType;
 struct InstanceType {
+  // Ownership: Instance
   const char *ClassName; // String
   const char *Name;      // String
   uint64_t UniqueId;     // Number (uint64_t)
@@ -22,9 +23,10 @@ struct InstanceType {
   bool Anchored;         // Boolean
   bool CanCollide;       // Boolean
 
-  InstanceType *Children; // Instance
-  InstanceType *Next;     // Instance
-  InstanceType *Parent;   // Instance
+  InstanceType *Children; // Instance Ownership: Children
+  InstanceType *Next;     // Instance Ownership: Next instance
+  InstanceType *Parent;   // Instance Ownership: Parent
 };
 
 InstanceType *EngineCreateInstance(const char *ClassName, InstanceType *Parent);
+int EngineDestroyInstance(InstanceType *Instance);
