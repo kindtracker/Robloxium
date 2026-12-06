@@ -135,9 +135,13 @@ static TokenType *XmlTokenizeText(const char *Text) {
 
     const char *Start = Text;
 
-    while (*Text && *Text != '<' && *Text != '>' && *Text != '=' &&
-           *Text != '/' && *Text != '"' && *Text != '\'' && *Text != ' ' &&
-           *Text != '\n' && *Text != '\t' && *Text != '\r') {
+    int IsText = Tail && Tail->Kind == TokenEndTag;
+
+    while (*Text && *Text != '<' &&
+           (IsText || (*Text != ' ' && *Text != '\n' && *Text != '\t' &&
+                       *Text != '\r')) &&
+           *Text != '>' && *Text != '=' && *Text != '/' && *Text != '"' &&
+           *Text != '\'') {
       Text++;
     }
 

@@ -18,6 +18,8 @@
         </Vector3>
 
         <string Name="Name">Baseplate</string>
+        <string Name="BrickColor">Medium stone grey</string>
+
         <bool Name="Anchored">true</bool>
         <bool Name="CanCollide">true</bool>
       </Properties>

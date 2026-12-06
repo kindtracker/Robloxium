@@ -40,6 +40,8 @@ int EngineCameraUpdate(Vector2Type MousePosition, uint32_t State,
   float SinPitch = sinf(Pitch);
   float CosPitch = cosf(Pitch);
 
+  (void)CosPitch;
+
   float Speed = WalkSpeed * DeltaTime;
 
   if (Keyboard[SDL_SCANCODE_D]) {

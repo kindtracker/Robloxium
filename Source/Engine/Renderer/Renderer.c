@@ -39,6 +39,8 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
     float RepeatY = Instance->Size.Y / 4.0f;
     float RepeatZ = Instance->Size.Z / 4.0f;
 
+    (void)RepeatY;
+
     float Vertices[] = {
         // Front (+Z)
         X - HalfX, Y - HalfY, Z + HalfZ, -1, -1, X + HalfX, Y - HalfY,

@@ -1,10 +1,11 @@
+#include "BrickColor.h"
 #include "Engine.h"
 #include "Instance.h"
 #include "Robloxium.h"
 #include "XmlParser.h"
-#include "XmlParser/XmlParser.h"
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -74,6 +75,30 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
           Instance->Anchored = strcmp(Property->Value, "true") == 0;
         } else if (strcmp(Name, "CanCollide") == 0) {
           Instance->CanCollide = strcmp(Property->Value, "true") == 0;
+        } else if (strcmp(Name, "BrickColor") == 0) {
+          int BrickColor = EngineStringToBrickColor(Property->Value);
+          Color3Type *Color = EngineBrickColorToColor3(BrickColor);
+          Instance->Color = *Color;
+        } else if (strcmp(Name, "Color") == 0) {
+          Color3Type *Color = Malloc(sizeof(Color3Type));
+
+          const char *Token = strtok(Property->Value, ", ");
+          int Idx = 0;
+
+          while (Token && Idx < 3) {
+            float Value = atof(Token);
+
+            if (Idx == 0) {
+              Color->R = Value;
+            } else if (Idx == 1) {
+              Color->G = Value;
+            } else if (Idx == 2) {
+              Color->B = Value;
+            }
+
+            Idx++;
+            Token = strtok(NULL, ", ");
+          }
         }
       }
     } else {
