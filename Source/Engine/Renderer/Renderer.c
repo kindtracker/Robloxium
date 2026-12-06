@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include "Constants.h"
 #include "Engine.h"
+#include "Input.h"
 #include "Mesh.h"
 #include "Robloxium.h"
 #include "Shader.h"
@@ -88,6 +89,7 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
 
   bool Running = true;
 
+  double LastTime = 0;
   SDL_Event Event;
   int Width = 0;
   int Height = 0;
@@ -104,6 +106,13 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
 
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
 
+    double CurrentTime = SDL_GetPerformanceCounter();
+    double Frequency = SDL_GetPerformanceFrequency();
+    float DeltaTime = (float)((CurrentTime - LastTime) / Frequency);
+
+    LastTime = CurrentTime;
+
+    EngineInputUpdate(Window, DeltaTime);
     EngineRender(GlContext, RootInstance);
 
     SDL_GL_SwapWindow(Window);

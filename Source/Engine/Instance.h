@@ -4,6 +4,11 @@
 typedef struct {
   float X;
   float Y;
+} Vector2Type;
+
+typedef struct {
+  float X;
+  float Y;
   float Z;
 } Vector3Type;
 

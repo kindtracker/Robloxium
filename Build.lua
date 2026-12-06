@@ -1,7 +1,7 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -Wno-discarded-qualifiers -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers"
-local LDFlags = "-O0 -g -lSDL2 -fsanitize=undefined,address"
+	"-O0 -g -Wall -Wextra -fsanitize=undefined,address -Wno-discarded-qualifiers -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input"
+local LDFlags = "-O0 -g -lSDL2 -lm -fsanitize=undefined,address"
 
 local CCompiler = Prefix .. "cc"
 local Linker = Prefix .. "cc"
@@ -15,6 +15,8 @@ local CFiles = {
 	"Source/Engine/Instance.c",
 	"Source/Engine/EngineMain.c",
 	"Source/Engine/Random/Rng.c",
+	"Source/Engine/Input/Input.c",
+	"Source/Engine/Input/Camera.c",
 	"Source/Engine/Helpers/File.c",
 	"Source/Engine/Renderer/Mesh.c",
 	"Source/Engine/Renderer/Shader.c",
