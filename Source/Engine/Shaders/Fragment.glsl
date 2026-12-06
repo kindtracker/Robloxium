@@ -1,9 +1,15 @@
 #version 330 core
 
-uniform vec3 PartColor;
+in vec2 Uv;
+out vec4 FragColor;
 
-out vec3 Color;
+uniform vec3 PartColor;
+uniform sampler2D StudTexture;
 
 void main() {
-  Color = vec3(PartColor);
+  vec4 TextureValue = texture(StudTexture, Uv);
+  vec3 RGB = mix(vec3(PartColor), PartColor * TextureValue.rgb,
+                TextureValue.a);
+
+  FragColor = vec4(RGB, 1.0);
 }

@@ -1,6 +1,6 @@
 local Prefix = ""
 local CFlags =
-	"-O0 -g1 -Wall -Wextra -Wno-discarded-qualifiers -Wno-switch -pipe -IInclude -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
+	"-O0 -g1 -Wall -Wextra -Wno-discarded-qualifiers -Wno-switch -pipe -IInclude -IVendors -IVendors/Glad/include -ISource -ISource/LowRenderer -ISource/Logging -ISource/Parser -ISource/Engine -ISource/Engine/Renderer -ISource/Engine/XmlParser -ISource/Engine/Parser -ISource/Engine/Random -ISource/Engine/Helpers -ISource/Engine/Input -ISource/Engine/Character"
 local LDFlags = "-lSDL2 -lm"
 
 local CCompiler = Prefix .. "ccache cc"
@@ -20,6 +20,7 @@ local CFiles = {
 	"Source/Engine/Helpers/File.c",
 	"Source/Engine/Renderer/Mesh.c",
 	"Source/Engine/Renderer/Shader.c",
+	"Source/Engine/Renderer/Texture.c",
 	"Source/Engine/Renderer/Renderer.c",
 	"Source/Engine/Character/Camera.c",
 	"Source/Engine/XmlParser/XmlParser.c",

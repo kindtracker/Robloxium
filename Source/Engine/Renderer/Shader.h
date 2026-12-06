@@ -12,5 +12,5 @@ struct ShaderType {
   ShaderType *Next;
 };
 
-ShaderType *CompileShaders(const char *VertexShaderFile,
-                           const char *FragmentShaderFile);
+ShaderType *EngineCompileShaders(const char *VertexShaderFile,
+                                 const char *FragmentShaderFile);

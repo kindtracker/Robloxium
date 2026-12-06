@@ -5,8 +5,8 @@
 #include "Robloxium.h"
 #include "Shader.h"
 
-ShaderType *CompileShaders(const char *VertexShaderFile,
-                           const char *FragmentShaderFile) {
+ShaderType *EngineCompileShaders(const char *VertexShaderFile,
+                                 const char *FragmentShaderFile) {
   ShaderType *VertexShader = Malloc(sizeof(ShaderType));
   ShaderType *FragmentShader = Malloc(sizeof(ShaderType));
   ShaderType *ProgramShader = Malloc(sizeof(ShaderType));

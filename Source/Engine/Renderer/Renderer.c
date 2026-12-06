@@ -6,12 +6,14 @@
 #include "Mesh.h"
 #include "Robloxium.h"
 #include "Shader.h"
+#include "Texture.h"
 #include "glad/gl.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_video.h>
 #include <cglm/cglm.h>
 
 static ShaderType *ProgramShader;
+static TextureType *StudTexture;
 static mat4 View;
 static mat4 Projection;
 
@@ -33,39 +35,49 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
     float HalfY = Instance->Size.Y / 2.0f;
     float HalfZ = Instance->Size.Z / 2.0f;
 
+    float RepeatX = Instance->Size.X / 2.0f;
+    float RepeatY = Instance->Size.Y / 2.0f;
+    float RepeatZ = Instance->Size.Z / 2.0f;
+
     float Vertices[] = {
-        X - HalfX, Y - HalfY, Z - HalfZ, // 0
-        X + HalfX, Y - HalfY, Z - HalfZ, // 1
-        X + HalfX, Y + HalfY, Z - HalfZ, // 2
-        X - HalfX, Y + HalfY, Z - HalfZ, // 3
-        X - HalfX, Y - HalfY, Z + HalfZ, // 4
-        X + HalfX, Y - HalfY, Z + HalfZ, // 5
-        X + HalfX, Y + HalfY, Z + HalfZ, // 6
-        X - HalfX, Y + HalfY, Z + HalfZ  // 7
-    };
+        // Front (+Z)
+        X - HalfX, Y - HalfY, Z + HalfZ, 0, 0, X + HalfX, Y - HalfY, Z + HalfZ,
+        RepeatX, 0, X + HalfX, Y + HalfY, Z + HalfZ, RepeatX, RepeatY,
+        X - HalfX, Y + HalfY, Z + HalfZ, 0, RepeatY,
 
-    unsigned int Triangles[] = {// Front
-                                4, 5, 6, 6, 7, 4,
+        // Back (-Z)
+        X + HalfX, Y - HalfY, Z - HalfZ, 0, 0, X - HalfX, Y - HalfY, Z - HalfZ,
+        RepeatX, 0, X - HalfX, Y + HalfY, Z - HalfZ, RepeatX, RepeatY,
+        X + HalfX, Y + HalfY, Z - HalfZ, 0, RepeatY,
 
-                                // Back
-                                1, 0, 3, 3, 2, 1,
+        // Left (-X)
+        X - HalfX, Y - HalfY, Z - HalfZ, 0, 0, X - HalfX, Y - HalfY, Z + HalfZ,
+        RepeatZ, 0, X - HalfX, Y + HalfY, Z + HalfZ, RepeatZ, RepeatY,
+        X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatY,
 
-                                // Left
-                                0, 4, 7, 7, 3, 0,
+        // Right (+X)
+        X + HalfX, Y - HalfY, Z + HalfZ, 0, 0, X + HalfX, Y - HalfY, Z - HalfZ,
+        RepeatZ, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatZ, RepeatY,
+        X + HalfX, Y + HalfY, Z + HalfZ, 0, RepeatY,
 
-                                // Right
-                                5, 1, 2, 2, 6, 5,
+        // Top (+Y)
+        X - HalfX, Y + HalfY, Z + HalfZ, 0, 0, X + HalfX, Y + HalfY, Z + HalfZ,
+        RepeatX, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatX, RepeatZ,
+        X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatZ,
 
-                                // Top
-                                7, 6, 2, 2, 3, 7,
+        // Bottom (-Y)
+        X - HalfX, Y - HalfY, Z - HalfZ, 0, 0, X + HalfX, Y - HalfY, Z - HalfZ,
+        RepeatX, 0, X + HalfX, Y - HalfY, Z + HalfZ, RepeatX, RepeatZ,
+        X - HalfX, Y - HalfY, Z + HalfZ, 0, RepeatZ};
 
-                                // Bottom
-                                0, 1, 5, 5, 4, 0};
+    uint32_t Triangles[] = {0,  1,  2,  2,  3,  0,  4,  5,  6,  6,  7,  4,
+                            8,  9,  10, 10, 11, 8,  12, 13, 14, 14, 15, 12,
+                            16, 17, 18, 18, 19, 16, 20, 21, 22, 22, 23, 20};
 
     MeshType *Mesh =
-        EngineCreateMesh(Vertices, 8, Triangles, 12, &Instance->Color);
+        EngineCreateMesh(Vertices, 24, Triangles, 12, &Instance->Color);
 
-    EngineRenderMesh(Mesh, ProgramShader, View, Projection);
+    EngineRenderMesh(Mesh, ProgramShader, StudTexture, View, Projection);
     free(Mesh);
   }
 
@@ -82,8 +94,20 @@ int EngineRendererInitialize(SDL_Window *Window, SDL_GLContext *GlContext) {
   (void)Window;
   (void)GlContext;
 
-  ProgramShader =
-      CompileShaders(VertexShaderFileLocation, FragmentShaderFileLocation);
+  ProgramShader = EngineCompileShaders(VertexShaderFileLocation,
+                                       FragmentShaderFileLocation);
+
+  StudTexture = EngineLoadTexture("Resources/Stud.png");
+  if (!StudTexture) {
+    LogFatal("Failed to load texture: %s", "Resources/Stud.png");
+  }
+
+  glUseProgram(ProgramShader->Id);
+
+  glActiveTexture(GL_TEXTURE0);
+  glBindTexture(GL_TEXTURE_2D, StudTexture->Id);
+
+  glUniform1i(glGetUniformLocation(ProgramShader->Id, "StudTexture"), 0);
 
   return RobloxiumOk;
 }
