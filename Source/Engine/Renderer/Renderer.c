@@ -31,34 +31,34 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
     float Y = Instance->Position.Y;
     float Z = Instance->Position.Z;
 
-    float HalfX = Instance->Size.X / 2.0f;
-    float HalfY = Instance->Size.Y / 2.0f;
-    float HalfZ = Instance->Size.Z / 2.0f;
+    float HalfX = Instance->Size.X / 4.0f;
+    float HalfY = Instance->Size.Y / 4.0f;
+    float HalfZ = Instance->Size.Z / 4.0f;
 
-    float RepeatX = Instance->Size.X / 2.0f;
-    float RepeatY = Instance->Size.Y / 2.0f;
-    float RepeatZ = Instance->Size.Z / 2.0f;
+    float RepeatX = Instance->Size.X / 4.0f;
+    float RepeatY = Instance->Size.Y / 4.0f;
+    float RepeatZ = Instance->Size.Z / 4.0f;
 
     float Vertices[] = {
         // Front (+Z)
         X - HalfX, Y - HalfY, Z + HalfZ, 0, 0, X + HalfX, Y - HalfY, Z + HalfZ,
-        RepeatX, 0, X + HalfX, Y + HalfY, Z + HalfZ, RepeatX, RepeatY,
-        X - HalfX, Y + HalfY, Z + HalfZ, 0, RepeatY,
+        RepeatX, 0, X + HalfX, Y + HalfY, Z + HalfZ, 0, 0, X - HalfX, Y + HalfY,
+        Z + HalfZ, 0, 0,
 
         // Back (-Z)
         X + HalfX, Y - HalfY, Z - HalfZ, 0, 0, X - HalfX, Y - HalfY, Z - HalfZ,
-        RepeatX, 0, X - HalfX, Y + HalfY, Z - HalfZ, RepeatX, RepeatY,
-        X + HalfX, Y + HalfY, Z - HalfZ, 0, RepeatY,
+        RepeatX, 0, X - HalfX, Y + HalfY, Z - HalfZ, 0, 0, X + HalfX, Y + HalfY,
+        Z - HalfZ, 0, 0,
 
         // Left (-X)
         X - HalfX, Y - HalfY, Z - HalfZ, 0, 0, X - HalfX, Y - HalfY, Z + HalfZ,
-        RepeatZ, 0, X - HalfX, Y + HalfY, Z + HalfZ, RepeatZ, RepeatY,
-        X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatY,
+        RepeatZ, 0, X - HalfX, Y + HalfY, Z + HalfZ, 0, 0, X - HalfX, Y + HalfY,
+        Z - HalfZ, 0, 0,
 
         // Right (+X)
         X + HalfX, Y - HalfY, Z + HalfZ, 0, 0, X + HalfX, Y - HalfY, Z - HalfZ,
-        RepeatZ, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatZ, RepeatY,
-        X + HalfX, Y + HalfY, Z + HalfZ, 0, RepeatY,
+        RepeatZ, 0, X + HalfX, Y + HalfY, Z - HalfZ, 0, 0, X + HalfX, Y + HalfY,
+        Z + HalfZ, 0, 0,
 
         // Top (+Y)
         X - HalfX, Y + HalfY, Z + HalfZ, 0, 0, X + HalfX, Y + HalfY, Z + HalfZ,
