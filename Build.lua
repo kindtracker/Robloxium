@@ -15,6 +15,7 @@ local CFiles = {
 	"Source/Engine/Instance.c",
 	"Source/Engine/EngineMain.c",
 	"Source/Engine/Random/Rng.c",
+	"Source/Engine/BrickColor.c",
 	"Source/Engine/Input/Input.c",
 	"Source/Engine/Helpers/File.c",
 	"Source/Engine/Renderer/Mesh.c",

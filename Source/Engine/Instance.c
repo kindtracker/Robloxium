@@ -1,4 +1,5 @@
 #include "Instance.h"
+#include "BrickColor.h"
 #include "Rng.h"
 #include "Robloxium.h"
 
@@ -10,6 +11,7 @@ InstanceType *EngineCreateInstance(const char *ClassName,
   Instance->UniqueId = Rng64();
   Instance->Position = (Vector3Type){.X = 0, .Y = 0, .Z = 0};
   Instance->Size = (Vector3Type){.X = 0, .Y = 0, .Z = 0};
+  Instance->Color = *EngineBrickColorToColor3(BrickColorMediumStoneGrey);
   Instance->Anchored = true;
   Instance->CanCollide = true;
   Instance->Parent = Parent;

@@ -12,6 +12,12 @@ typedef struct {
   float Z;
 } Vector3Type;
 
+typedef struct {
+  float R;
+  float G;
+  float B;
+} Color3Type;
+
 typedef struct InstanceType InstanceType;
 struct InstanceType {
   // Ownership: Instance
@@ -20,6 +26,7 @@ struct InstanceType {
   uint64_t UniqueId;     // Number (uint64_t)
   Vector3Type Position;  // Vector3
   Vector3Type Size;      // Vector3
+  Color3Type Color;      // Color3
   bool Anchored;         // Boolean
   bool CanCollide;       // Boolean
 

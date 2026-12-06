@@ -5,5 +5,9 @@
 
 #define CameraYawLimit 3.14159265f
 #define CameraPitchLimit 1.55334306f
-#define CameraSensitivity 4
-#define FieldOfView 75
+#define CameraSensitivity 3
+#define FieldOfView 90
+
+#define SkyColorRed 0.51372549f
+#define SkyColorGreen 0.74901961f
+#define SkyColorBlue 0.85490196f

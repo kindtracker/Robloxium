@@ -6,7 +6,8 @@
 #include <cglm/cglm.h>
 
 MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
-                           uint32_t *Triangles, uint32_t TriangleCount) {
+                           uint32_t *Triangles, uint32_t TriangleCount,
+                           Color3Type *Color) {
   MeshType *Mesh = Malloc(sizeof(*Mesh));
 
   glGenVertexArrays(1, &Mesh->Vao);
@@ -24,20 +25,29 @@ MeshType *EngineCreateMesh(float *Vertices, uint32_t VertexCount,
 
   Mesh->Vco = TriangleCount * 3;
 
+  Mesh->Color[0] = Color->R;
+  Mesh->Color[1] = Color->G;
+  Mesh->Color[2] = Color->B;
+
   return Mesh;
 }
 
 int EngineRenderMesh(MeshType *Mesh, ShaderType *ProgramShader, mat4 View,
                      mat4 Projection) {
-  GLint ViewLocation = glGetUniformLocation(ProgramShader->Id, "uView");
+  GLint ViewLocation = glGetUniformLocation(ProgramShader->Id, "View");
   GLint ProjectionLocation =
-      glGetUniformLocation(ProgramShader->Id, "uProjection");
+      glGetUniformLocation(ProgramShader->Id, "Projection");
 
   glUniformMatrix4fv(ViewLocation, 1, GL_FALSE, (float *)View);
   glUniformMatrix4fv(ProjectionLocation, 1, GL_FALSE, (float *)Projection);
 
+  GLint PartColorLocation =
+      glGetUniformLocation(ProgramShader->Id, "PartColor");
+
+  glUniform3fv(PartColorLocation, 1, Mesh->Color);
+
   glUseProgram(ProgramShader->Id);
-  glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+  glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
   glBindVertexArray(Mesh->Vao);
 

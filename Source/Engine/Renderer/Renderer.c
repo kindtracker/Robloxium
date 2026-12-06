@@ -62,7 +62,8 @@ static int EngineRenderInstance(SDL_GLContext *GlContext,
                                 // Bottom
                                 0, 1, 5, 5, 4, 0};
 
-    MeshType *Mesh = EngineCreateMesh(Vertices, 8, Triangles, 12);
+    MeshType *Mesh =
+        EngineCreateMesh(Vertices, 8, Triangles, 12, &Instance->Color);
 
     EngineRenderMesh(Mesh, ProgramShader, View, Projection);
     free(Mesh);
@@ -136,6 +137,7 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
     SDL_GetWindowSize(Window, &Width, &Height);
     glViewport(0, 0, Width, Height);
 
+    glClearColor(SkyColorRed, SkyColorGreen, SkyColorBlue, 1);
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
 
     double CurrentTime = SDL_GetPerformanceCounter();
