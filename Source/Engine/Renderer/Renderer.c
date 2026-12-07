@@ -24,9 +24,6 @@ int EngineRendererInitialize(SDL_Window *Window, SDL_GLContext *GlContext) {
                                                    FragmentShaderFileLocation);
 
   RenderState.StudTexture = EngineLoadTexture("Resources/Stud.png");
-  if (!RenderState.StudTexture) {
-    LogFatal("Failed to load texture: %s", "Resources/Stud.png");
-  }
 
   glUseProgram(RenderState.ProgramShader->Id);
 

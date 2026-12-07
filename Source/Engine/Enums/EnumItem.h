@@ -6,7 +6,8 @@ typedef struct {
   const char *Name;
 } EnumItemType;
 
-const char *EngineEnumItemToString(const EnumItemType *Items, size_t Count,
+const char *EngineEnumItemToString(const EnumItemType *Items,
+                                   const char *EnumName, size_t Count,
                                    int Number);
-int EngineStringToEnumItem(const EnumItemType *Items, size_t Count,
-                           const char *Name);
+int EngineStringToEnumItem(const EnumItemType *Items, const char *EnumName,
+                           size_t Count, const char *Name);

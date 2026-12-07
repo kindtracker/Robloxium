@@ -1,8 +1,10 @@
 #include <string.h>
 
 #include "EnumItem.h"
+#include "Logger.h"
 
-const char *EngineEnumItemToString(const EnumItemType *Items, size_t Count,
+const char *EngineEnumItemToString(const EnumItemType *Items,
+                                   const char *EnumName, size_t Count,
                                    int Number) {
   for (size_t Index = 0; Index < Count; Index++) {
     if (Items[Index].Number == Number) {
@@ -10,11 +12,13 @@ const char *EngineEnumItemToString(const EnumItemType *Items, size_t Count,
     }
   }
 
-  return "Unknown";
+  LogWarn("Invalid Enum.%s Id: %d", EnumName, Number);
+
+  return Items[Count].Name;
 }
 
-int EngineStringToEnumItem(const EnumItemType *Items, size_t Count,
-                           const char *Name) {
+int EngineStringToEnumItem(const EnumItemType *Items, const char *EnumName,
+                           size_t Count, const char *Name) {
   if (!Name) {
     return 0;
   }
@@ -25,5 +29,7 @@ int EngineStringToEnumItem(const EnumItemType *Items, size_t Count,
     }
   }
 
-  return 0;
+  LogWarn("Invalid Enum.%s: '%s'", EnumName, Name);
+
+  return Items[Count].Number;
 }

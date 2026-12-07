@@ -72,37 +72,61 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
           } else {
             Instance->Size = Vector;
           }
-        } else if (strcmp(Name, "Anchored") == 0) {
-          Instance->Anchored = strcmp(Property->Value, "true") == 0;
-        } else if (strcmp(Name, "CanCollide") == 0) {
-          Instance->CanCollide = strcmp(Property->Value, "true") == 0;
+        } else if (strcmp(Name, "Anchored") == 0 ||
+                   strcmp(Name, "CanCollide") == 0) {
+          bool Value = strcmp(Property->Value, "true") == 0;
+
+          if (Value == false && strcmp(Property->Value, "false") != 0) {
+            LogWarn("Invalid boolean value '%s' in property '%s'",
+                    Property->Value, Property->Name);
+            Value = true;
+          }
+
+          if (strcmp(Name, "Anchored") == 0) {
+            Instance->Anchored = Value;
+          } else {
+            Instance->CanCollide = Value;
+          }
         } else if (strcmp(Name, "BrickColor") == 0) {
           int BrickColor = EngineStringToBrickColor(Property->Value);
           Color3Type Color = EngineBrickColorToColor3(BrickColor);
+
           Instance->Color = Color;
         } else if (strcmp(Name, "Color") == 0) {
           Color3Type *Color = &Instance->Color;
 
-          const char *Token = strtok(Property->Value, ", ");
+          char *Value = strdup(Property->Value);
+          const char *Token = strtok(Value, ", ");
+          float Components[3];
           int Idx = 0;
 
           while (Token && Idx < 3) {
-            float Value = atof(Token);
+            char *End;
+            Components[Idx] = strtof(Token, &End);
 
-            if (Idx == 0) {
-              Color->R = Value;
-            } else if (Idx == 1) {
-              Color->G = Value;
-            } else if (Idx == 2) {
-              Color->B = Value;
+            if (*End != '\0') {
+              LogWarn("Invalid Color component in property '%s': '%s'",
+                      Property->Name, Token);
+              break;
             }
 
             Idx++;
             Token = strtok(NULL, ", ");
           }
+
+          if (Idx == 3 && !Token) {
+            Color->R = Components[0];
+            Color->G = Components[1];
+            Color->B = Components[2];
+          } else {
+            LogWarn("Invalid Color value in property '%s': '%s'",
+                    Property->Name, Property->Value);
+          }
+
+          free(Value);
         } else if (strcmp(Name, "Shape") == 0) {
-          int Shape = EngineStringToEnumItem(PartTypeEnum, PartTypeEnumCount,
-                                             Property->Value);
+          int Shape = EngineStringToEnumItem(
+              PartTypeEnum, "PartType", PartTypeEnumCount, Property->Value);
 
           Instance->Shape = Shape;
         }

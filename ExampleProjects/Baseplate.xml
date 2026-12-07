@@ -44,7 +44,7 @@
         <string Name="Name">Baseplate</string>
         <string Name="BrickColor">Bright blue</string>
 
-        <bool Name="Anchored">true</bool>
+        <bool Name="Anchored">false</bool>
         <bool Name="CanCollide">true</bool>
       </Properties>
     </Part>

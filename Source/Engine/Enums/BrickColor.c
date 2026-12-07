@@ -1,3 +1,4 @@
+#include "BrickColor.h"
 #include "Instance.h"
 #include "Robloxium.h"
 #include <math.h>
@@ -158,6 +159,8 @@ Color3Type EngineBrickColorToColor3(int Number) {
     }
   }
 
+  LogWarn("Invalid BrickColor Id: %d", Number);
+
   return Color;
 }
 
@@ -194,7 +197,9 @@ const char *EngineBrickColorToString(int Number) {
     }
   }
 
-  return "Unknown";
+  LogWarn("Invalid Enum.BrickColor Id: %d", Number);
+
+  return "Medium stone grey";
 }
 
 int EngineStringToBrickColor(const char *Name) {
@@ -206,5 +211,7 @@ int EngineStringToBrickColor(const char *Name) {
     }
   }
 
-  return 0;
+  LogWarn("Invalid Enum.BrickColor: '%s'", Name);
+
+  return BrickColorMediumStoneGrey;
 }
