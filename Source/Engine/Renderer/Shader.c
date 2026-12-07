@@ -1,9 +1,16 @@
-#include "glad/gl.h"
-
+#include "Shader.h"
 #include "File.h"
 #include "Logger.h"
 #include "Robloxium.h"
-#include "Shader.h"
+#include "glad/gl.h"
+
+static const char FallbackVertexShader[] = {
+#embed "../Shaders/Vertex.glsl"
+    , 0};
+
+static const char FallbackFragmentShader[] = {
+#embed "../Shaders/Fragment.glsl"
+    , 0};
 
 ShaderType *EngineCompileShaders(const char *VertexShaderFile,
                                  const char *FragmentShaderFile) {
@@ -29,23 +36,52 @@ ShaderType *EngineCompileShaders(const char *VertexShaderFile,
     LogInfo("Compiling shader: %s (%s)", Shader->Name, Type);
 
     const char *Content = Fopen(Shader->Name);
+    bool UsingFallback = false;
+
+    if (!Content) {
+      LogWarn("Using fallback shader for: %s (%s)", Shader->Name, Type);
+
+      Content = Shader->Kind == VertexShaderType ? FallbackVertexShader
+                                                 : FallbackFragmentShader;
+      UsingFallback = true;
+    }
 
     Shader->Id =
         glCreateShader(Shader->Kind == VertexShaderType ? GL_VERTEX_SHADER
                                                         : GL_FRAGMENT_SHADER);
     glShaderSource(Shader->Id, 1, &Content, NULL);
     glCompileShader(Shader->Id);
-    free(Content);
+
+    if (!UsingFallback) {
+      free(Content);
+    }
 
     glGetShaderiv(Shader->Id, GL_COMPILE_STATUS, &Status);
 
     if (!Status) {
+      glGetShaderiv(Shader->Id, GL_INFO_LOG_LENGTH, &InfoLogLength);
       char *ErrorMessage = Malloc(InfoLogLength + 1);
+
       glGetShaderInfoLog(Shader->Id, InfoLogLength, NULL, ErrorMessage);
-
-      LogFatal("Failed to compile shader:\n%s", ErrorMessage);
-
+      LogWarn("Failed to compile shader: %s (%s):\n%s\b", Shader->Name, Type,
+              ErrorMessage);
       free(ErrorMessage);
+
+      UsingFallback = true;
+
+      LogWarn("Using fallback shader");
+      Content = Shader->Kind == VertexShaderType ? FallbackVertexShader
+                                                 : FallbackFragmentShader;
+
+      glShaderSource(Shader->Id, 1, &Content, NULL);
+      glCompileShader(Shader->Id);
+
+      glGetShaderiv(Shader->Id, GL_COMPILE_STATUS, &Status);
+
+      if (!Status) {
+        LogFatal("Failed to compile fallback shader: %s (%s)", Shader->Name,
+                 Type);
+      }
     }
 
     glAttachShader(ProgramShader->Id, Shader->Id);
@@ -56,14 +92,12 @@ ShaderType *EngineCompileShaders(const char *VertexShaderFile,
   LogInfo("Linking shaders into progarm");
   glLinkProgram(ProgramShader->Id);
 
-  glGetShaderiv(ProgramShader->Id, GL_INFO_LOG_LENGTH, &Status);
-
   if (!Status) {
+    glGetProgramiv(ProgramShader->Id, GL_INFO_LOG_LENGTH, &InfoLogLength);
     char *ErrorMessage = Malloc(InfoLogLength + 1);
-    glGetShaderInfoLog(Shader->Id, InfoLogLength, NULL, ErrorMessage);
+    glGetProgramInfoLog(ProgramShader->Id, InfoLogLength, NULL, ErrorMessage);
 
-    LogFatal("Failed to link program:\n%s", ErrorMessage);
-
+    LogFatal("Failed to link program:\n%s\b", ErrorMessage);
     free(ErrorMessage);
   }
 

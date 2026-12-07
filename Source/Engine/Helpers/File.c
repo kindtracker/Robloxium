@@ -4,6 +4,10 @@
 
 const char *Fopen(const char *FileName) {
   FILE *FilePtr = fopen(FileName, "r");
+  if (!FilePtr) {
+    LogWarn("Failed to open file: %s", FileName);
+    return NULL;
+  }
 
   fseek(FilePtr, 0, SEEK_END);
   size_t Size = ftell(FilePtr);
