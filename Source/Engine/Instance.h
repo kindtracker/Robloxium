@@ -23,12 +23,13 @@ struct InstanceType {
   // Ownership: Instance
   const char *ClassName; // String
   const char *Name;      // String
-  uint64_t UniqueId;     // Number (uint64_t)
+  uint64_t UniqueId;     // Integer (uint64_t)
+  int Shape;             // Integer (int)
+  bool Anchored;         // Boolean
+  bool CanCollide;       // Boolean
   Vector3Type Position;  // Vector3
   Vector3Type Size;      // Vector3
   Color3Type Color;      // Color3
-  bool Anchored;         // Boolean
-  bool CanCollide;       // Boolean
 
   InstanceType *Children; // Instance Ownership: Children
   InstanceType *Next;     // Instance Ownership: Next instance

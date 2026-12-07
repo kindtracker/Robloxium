@@ -1,93 +1,17 @@
 #include "Renderer.h"
 #include "Camera.h"
-#include "Constants.h"
-#include "Engine.h"
 #include "Input.h"
 #include "Mesh.h"
 #include "Robloxium.h"
-#include "Shader.h"
-#include "Texture.h"
 #include "glad/gl.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_video.h>
 #include <cglm/cglm.h>
 
-static ShaderType *ProgramShader;
-static TextureType *StudTexture;
-static mat4 View;
-static mat4 Projection;
+RenderStateType RenderState = {0};
 
-static int EngineRenderInstance(SDL_GLContext *GlContext,
-                                InstanceType *Instance) {
-  InstanceType *ChildInstance = Instance->Children;
-
-  while (ChildInstance) {
-    EngineRenderInstance(GlContext, ChildInstance);
-    ChildInstance = ChildInstance->Next;
-  }
-
-  if (strcmp(Instance->ClassName, "Part") == 0) {
-    float X = Instance->Position.X;
-    float Y = Instance->Position.Y;
-    float Z = Instance->Position.Z;
-
-    float HalfX = Instance->Size.X / 4.0f;
-    float HalfY = Instance->Size.Y / 4.0f;
-    float HalfZ = Instance->Size.Z / 4.0f;
-
-    float RepeatX = Instance->Size.X / 4.0f;
-    float RepeatY = Instance->Size.Y / 4.0f;
-    float RepeatZ = Instance->Size.Z / 4.0f;
-
-    (void)RepeatY;
-
-    float Vertices[] = {
-        // Front (+Z)
-        X - HalfX, Y - HalfY, Z + HalfZ, -1, -1, X + HalfX, Y - HalfY,
-        Z + HalfZ, RepeatX, 0, X + HalfX, Y + HalfY, Z + HalfZ, -1, -1,
-        X - HalfX, Y + HalfY, Z + HalfZ, -1, -1,
-
-        // Back (-Z)
-        X + HalfX, Y - HalfY, Z - HalfZ, -1, -1, X - HalfX, Y - HalfY,
-        Z - HalfZ, RepeatX, 0, X - HalfX, Y + HalfY, Z - HalfZ, -1, -1,
-        X + HalfX, Y + HalfY, Z - HalfZ, -1, -1,
-
-        // Left (-X)
-        X - HalfX, Y - HalfY, Z - HalfZ, -1, -1, X - HalfX, Y - HalfY,
-        Z + HalfZ, RepeatZ, 0, X - HalfX, Y + HalfY, Z + HalfZ, -1, -1,
-        X - HalfX, Y + HalfY, Z - HalfZ, -1, -1,
-
-        // Right (+X)
-        X + HalfX, Y - HalfY, Z + HalfZ, -1, -1, X + HalfX, Y - HalfY,
-        Z - HalfZ, RepeatZ, 0, X + HalfX, Y + HalfY, Z - HalfZ, -1, -1,
-        X + HalfX, Y + HalfY, Z + HalfZ, -1, -1,
-
-        // Top (+Y)
-        X - HalfX, Y + HalfY, Z + HalfZ, 0, 0, X + HalfX, Y + HalfY, Z + HalfZ,
-        RepeatX, 0, X + HalfX, Y + HalfY, Z - HalfZ, RepeatX, RepeatZ,
-        X - HalfX, Y + HalfY, Z - HalfZ, 0, RepeatZ,
-
-        // Bottom (-Y)
-        X - HalfX, Y - HalfY, Z - HalfZ, 0, 0, X + HalfX, Y - HalfY, Z - HalfZ,
-        RepeatX, 0, X + HalfX, Y - HalfY, Z + HalfZ, RepeatX, RepeatZ,
-        X - HalfX, Y - HalfY, Z + HalfZ, 0, RepeatZ};
-
-    uint32_t Triangles[] = {0,  1,  2,  2,  3,  0,  4,  5,  6,  6,  7,  4,
-                            8,  9,  10, 10, 11, 8,  12, 13, 14, 14, 15, 12,
-                            16, 17, 18, 18, 19, 16, 20, 21, 22, 22, 23, 20};
-
-    MeshType *Mesh =
-        EngineCreateMesh(Vertices, 24, Triangles, 12, &Instance->Color);
-
-    EngineRenderMesh(Mesh, ProgramShader, StudTexture, View, Projection);
-    free(Mesh);
-  }
-
-  return RobloxiumOk;
-}
-
-int EngineRender(SDL_GLContext *GlContext, InstanceType *RobloxiumRoot) {
-  EngineRenderInstance(GlContext, RobloxiumRoot);
+int EngineRender(InstanceType *RobloxiumRoot) {
+  EngineRenderInstance(RobloxiumRoot, &RenderState);
 
   return RobloxiumOk;
 }
@@ -96,20 +20,24 @@ int EngineRendererInitialize(SDL_Window *Window, SDL_GLContext *GlContext) {
   (void)Window;
   (void)GlContext;
 
-  ProgramShader = EngineCompileShaders(VertexShaderFileLocation,
-                                       FragmentShaderFileLocation);
+  RenderState.ProgramShader = EngineCompileShaders(VertexShaderFileLocation,
+                                                   FragmentShaderFileLocation);
 
-  StudTexture = EngineLoadTexture("Resources/Stud.png");
-  if (!StudTexture) {
+  RenderState.StudTexture = EngineLoadTexture("Resources/Stud.png");
+  if (!RenderState.StudTexture) {
     LogFatal("Failed to load texture: %s", "Resources/Stud.png");
   }
 
-  glUseProgram(ProgramShader->Id);
+  glUseProgram(RenderState.ProgramShader->Id);
 
   glActiveTexture(GL_TEXTURE0);
-  glBindTexture(GL_TEXTURE_2D, StudTexture->Id);
+  glBindTexture(GL_TEXTURE_2D, RenderState.StudTexture->Id);
 
-  glUniform1i(glGetUniformLocation(ProgramShader->Id, "StudTexture"), 0);
+  glUniform1i(
+      glGetUniformLocation(RenderState.ProgramShader->Id, "StudTexture"), 0);
+
+  RenderState.Window = Window;
+  RenderState.GlContext = GlContext;
 
   return RobloxiumOk;
 }
@@ -129,19 +57,21 @@ static int EngineCalculateProjection(int Width, int Height) {
   vec3 CameraUp = {0.0f, 1.0f, 0.0f};
 
   glm_lookat((vec3){CameraPosition.X, CameraPosition.Y, CameraPosition.Z},
-             CameraTarget, CameraUp, View);
+             CameraTarget, CameraUp, RenderState.View);
 
   glm_perspective(glm_rad(FieldOfView),  // Field of view
                   (float)Width / Height, // Aspect ratio
                   0.1f,                  // Near plane
                   1024,                  // Far plane
-                  Projection);
+                  RenderState.Projection);
 
   return RobloxiumOk;
 }
 
 int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
                       InstanceType *RootInstance) {
+  (void)GlContext;
+
   LogTrace("Entering main loop");
 
   bool Running = true;
@@ -175,7 +105,7 @@ int EngineRunMainLoop(SDL_Window *Window, SDL_GLContext *GlContext,
     EngineCalculateProjection(Width, Height);
 
     EngineInputUpdate(Window, DeltaTime);
-    EngineRender(GlContext, RootInstance);
+    EngineRender(RootInstance);
 
     SDL_GL_SwapWindow(Window);
   }

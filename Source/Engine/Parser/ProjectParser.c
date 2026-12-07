@@ -1,6 +1,7 @@
 #include "BrickColor.h"
 #include "Engine.h"
 #include "Instance.h"
+#include "PartType.h"
 #include "Robloxium.h"
 #include "XmlParser.h"
 #include <stddef.h>
@@ -99,6 +100,11 @@ static InstanceType *EngineConvertInstanceXml(XmlNode *Xml) {
             Idx++;
             Token = strtok(NULL, ", ");
           }
+        } else if (strcmp(Name, "Shape") == 0) {
+          int Shape = EngineStringToEnumItem(PartTypeEnum, PartTypeEnumCount,
+                                             Property->Value);
+
+          Instance->Shape = Shape;
         }
       }
     } else {
